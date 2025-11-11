@@ -1,0 +1,244 @@
+:root {
+  color-scheme: dark;
+  font-size: 16px;
+  --bg: #000000;
+  --surface: #1a1a1a;
+  --border: #333333;
+  --accent: #1e88e5;
+  --accent-dark: #1565c0;
+  --text-primary: #ffffff;
+  --text-secondary: #b0b0b0;
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header,
+.app-footer {
+  width: min(1080px, 92vw);
+  margin: 0 auto;
+  padding: 1.75rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title-group h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2vw + 1.2rem, 2.4rem);
+}
+
+.title-group p {
+  margin: 0.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.ghost-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: 999px;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease,
+    border-color 160ms ease;
+}
+
+.ghost-btn:hover,
+.ghost-btn:focus-visible {
+  background-color: rgba(30, 136, 229, 0.08);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.ghost-btn:active {
+  transform: translateY(0);
+}
+
+.app-shell {
+  width: min(1080px, 92vw);
+  margin: 0 auto;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(240px, 280px) 1fr;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.toolbar {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow);
+  position: sticky;
+  top: 1.5rem;
+  align-self: start;
+}
+
+.toolbar .control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toolbar label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.toolbar input[type="color"] {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.4rem;
+  width: 100%;
+  height: 42px;
+  cursor: pointer;
+}
+
+.toolbar input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 9px;
+}
+
+.range-control .range-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#brush-size {
+  flex: 1;
+}
+
+#brush-size-value {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  min-width: 52px;
+  text-align: right;
+}
+
+.button-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(70px, 1fr));
+  gap: 0.5rem;
+}
+
+.button-group button {
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease,
+    color 160ms ease;
+}
+
+.button-group button.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 10px 20px -12px rgba(30, 136, 229, 0.65);
+}
+
+.button-group button:hover,
+.button-group button:focus-visible {
+  border-color: var(--accent);
+}
+
+.workspace {
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.workspace canvas {
+  width: min(100%, 900px);
+  aspect-ratio: 3 / 2;
+  border-radius: 24px;
+  background-color: #000000;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  touch-action: none;
+}
+
+.app-footer {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+  }
+
+  .toolbar .control {
+    flex: 1 1 160px;
+  }
+
+  .workspace canvas {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-header,
+  .app-footer,
+  .app-shell {
+    width: 94vw;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .toolbar {
+    padding: 1.2rem;
+  }
+
+  .toolbar .control {
+    flex: 1 1 100%;
+  }
+
+  .button-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

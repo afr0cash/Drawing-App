@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day 38 · Canvas Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="title-group">
+        <h1>Canvas Studio</h1>
+        <p>Day 38 · 100 Days of Code Challenge</p>
+      </div>
+      <button id="download-btn" class="ghost-btn" type="button">
+        Download
+      </button>
+    </header>
+
+    <main class="app-shell">
+      <section class="toolbar">
+        <div class="control">
+          <label for="color-picker">Stroke Color</label>
+          <input id="color-picker" type="color" value="#1e88e5" />
+        </div>
+
+        <div class="control range-control">
+          <label for="brush-size">Brush Size</label>
+          <div class="range-wrapper">
+            <input
+              id="brush-size"
+              type="range"
+              min="1"
+              max="40"
+              value="8"
+              step="1"
+            />
+            <span id="brush-size-value">8 px</span>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="bg-color-picker">Canvas Color</label>
+          <input id="bg-color-picker" type="color" value="#000000" />
+        </div>
+
+        <div class="control button-group">
+          <button id="erase-btn" type="button">Eraser</button>
+          <button id="draw-btn" type="button" class="active">Brush</button>
+        </div>
+
+        <div class="control">
+          <button id="clear-btn" class="ghost-btn" type="button">
+            Clear Canvas
+          </button>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <canvas id="drawing-canvas" width="900" height="600">
+          Your browser does not support the HTML5 canvas element.
+        </canvas>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Built with ♥ on day 38 — keep going!</small>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+
